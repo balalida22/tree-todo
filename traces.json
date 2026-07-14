@@ -1,0 +1,151 @@
+{
+  "atml": "1.0",
+  "tree": [
+    {
+      "id": "1",
+      "label": "Deliver a minimal tree-based terminal todo application",
+      "children": [
+        {
+          "id": "1.1",
+          "label": "Define the Go module and developer workflow",
+          "children": [
+            {
+              "id": "1.1.1",
+              "label": "Declare Bubble Tea v2 and companion UI dependencies",
+              "evidence": {
+                "kind": "create_file",
+                "value": "go.mod",
+                "file_changes": [{"path": "go.mod", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.1.2",
+              "label": "Lock resolved Go module dependencies",
+              "evidence": {
+                "kind": "create_file",
+                "value": "go.sum",
+                "file_changes": [{"path": "go.sum", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.1.3",
+              "label": "Provide build, test, run, install, format, and vet targets",
+              "evidence": {
+                "kind": "create_file",
+                "value": "Makefile",
+                "file_changes": [{"path": "Makefile", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.1.4",
+              "label": "Exclude the local compiled executable from version control",
+              "evidence": {
+                "kind": "create_file",
+                "value": ".gitignore",
+                "file_changes": [{"path": ".gitignore", "action": "create", "additions": null, "deletions": 0}]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "label": "Implement independent tree mutations and completion state",
+          "children": [
+            {
+              "id": "1.2.1",
+              "label": "Create task hierarchy, visible-node flattening, and structural editing operations",
+              "evidence": {
+                "kind": "create_file",
+                "value": "tree/tree.go",
+                "file_changes": [{"path": "tree/tree.go", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.2.2",
+              "label": "Cover completion propagation and tree mutations",
+              "evidence": {
+                "kind": "create_file",
+                "value": "tree/tree_test.go",
+                "file_changes": [{"path": "tree/tree_test.go", "action": "create", "additions": null, "deletions": 0}]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "label": "Persist versioned todo documents and Markdown checklists",
+          "children": [
+            {
+              "id": "1.3.1",
+              "label": "Create XDG persistence and JSON/Markdown conversion boundary",
+              "evidence": {
+                "kind": "create_file",
+                "value": "storage/storage.go",
+                "file_changes": [{"path": "storage/storage.go", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.3.2",
+              "label": "Cover persistence plus JSON and Markdown conversion",
+              "evidence": {
+                "kind": "create_file",
+                "value": "storage/storage_test.go",
+                "file_changes": [{"path": "storage/storage_test.go", "action": "create", "additions": null, "deletions": 0}]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "label": "Provide the Bubble Tea interface and user documentation",
+          "children": [
+            {
+              "id": "1.4.1",
+              "label": "Create keyboard-driven Bubble Tea model with history, rendering, and import/export CLI",
+              "evidence": {
+                "kind": "create_file",
+                "value": "cmd/tree-todo/main.go",
+                "file_changes": [{"path": "cmd/tree-todo/main.go", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.4.2",
+              "label": "Document installation, keybindings, persistence, and portable file commands",
+              "evidence": {
+                "kind": "create_file",
+                "value": "README.md",
+                "file_changes": [{"path": "README.md", "action": "create", "additions": null, "deletions": 0}]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "label": "Verify the formatted build and portable data flow",
+          "children": [
+            {
+              "id": "1.5.1",
+              "label": "Record the repository engineering evidence map",
+              "evidence": {
+                "kind": "create_file",
+                "value": "traces.json",
+                "file_changes": [{"path": "traces.json", "action": "create", "additions": null, "deletions": 0}]
+              }
+            },
+            {
+              "id": "1.5.2",
+              "label": "Run formatting, unit tests, vet, build, and Markdown import/export smoke test",
+              "children": [
+                {
+                  "id": "1.5.2.1",
+                  "label": "gofmt -w $(find . -name '*.go' -not -path './vendor/*') && GOCACHE=/tmp/tree-todo-go-cache GOPATH=/tmp/tree-todo-go make test vet build && tmp=$(mktemp -d) && XDG_DATA_HOME=$tmp ./tree-todo import /dev/null; test $? -ne 0; printf '%s\\n' '- [ ] parent' '  - [x] child' > $tmp/tasks.md && XDG_DATA_HOME=$tmp ./tree-todo import $tmp/tasks.md && XDG_DATA_HOME=$tmp ./tree-todo export $tmp/tasks.json && test -s $tmp/tasks.json && XDG_DATA_HOME=$tmp ./tree-todo export $tmp/out.md && rg -F -- '- [x] child' $tmp/out.md",
+                  "evidence": {"kind": "run_command", "value": "gofmt -w $(find . -name '*.go' -not -path './vendor/*') && GOCACHE=/tmp/tree-todo-go-cache GOPATH=/tmp/tree-todo-go make test vet build && tmp=$(mktemp -d) && XDG_DATA_HOME=$tmp ./tree-todo import /dev/null; test $? -ne 0; printf '%s\\n' '- [ ] parent' '  - [x] child' > $tmp/tasks.md && XDG_DATA_HOME=$tmp ./tree-todo import $tmp/tasks.md && XDG_DATA_HOME=$tmp ./tree-todo export $tmp/tasks.json && test -s $tmp/tasks.json && XDG_DATA_HOME=$tmp ./tree-todo export $tmp/out.md && rg -F -- '- [x] child' $tmp/out.md", "result": "go test and go vet passed; the binary built; Markdown import/export emitted the completed child checklist item."}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
